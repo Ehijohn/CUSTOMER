@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Aid Express - Customer Form</title>
+<style>
+  :root {
+    --primary: #0077b6;
+    --secondary: #023e8a;
+    --success: #2ecc71;
+    --white: #ffffff;
+    --light: #f4f6f9;
+    --gray: #555;
+    --border: #d0d0d0;
+  }
+
+  body {
+    font-family: 'Poppins', 'Segoe UI', sans-serif;
+    background: var(--white);
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+  }
+
+  .form-container {
+    background: var(--white);
+    width: 100%;
+    max-width: 650px;
+    border-radius: 15px;
+    box-shadow: 0 6px 25px rgba(0, 0, 0, 0.1);
+    overflow: hidden;
+    animation: fadeIn 0.6s ease;
+    border-top: 5px solid var(--primary);
+  }
+
+  .form-header {
+    background: var(--primary);
+    color: var(--white);
+    text-align: center;
+    padding: 20px;
+  }
+
+  .form-header h2 {
+    margin: 0;
+    font-size: 1.6rem;
+    letter-spacing: 1px;
+  }
+
+  form {
+    padding: 30px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  fieldset {
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 15px 20px;
+    background: var(--light);
+  }
+
+  legend {
+    font-weight: 600;
+    color: var(--secondary);
+    padding: 0 8px;
+  }
+
+  label {
+    display: block;
+    font-weight: 600;
+    margin-bottom: 6px;
+    color: var(--gray);
+    font-size: 14px;
+  }
+
+  input, textarea {
+    width: 100%;
+    padding: 10px 12px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    font-size: 14px;
+    outline: none;
+    transition: 0.3s;
+  }
+
+  input:focus, textarea:focus {
+    border-color: var(--primary);
+    box-shadow: 0 0 6px rgba(0,119,182,0.3);
+  }
+
+  textarea {
+    resize: none;
+    min-height: 90px;
+  }
+
+  .submit-btn {
+    background: var(--primary);
+    color: var(--white);
+    border: none;
+    border-radius: 8px;
+    padding: 12px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.3s;
+  }
+
+  .submit-btn:hover {
+    background: var(--secondary);
+  }
+
+  .success-message {
+    display: none;
+    text-align: center;
+    color: var(--success);
+    font-weight: 600;
+    margin-bottom: 10px;
+  }
+
+  @keyframes fadeIn {
+    from {opacity: 0; transform: translateY(20px);}
+    to {opacity: 1; transform: translateY(0);}
+  }
+
+  @media (max-width: 600px) {
+    form {
+      padding: 20px;
+    }
+    .form-header h2 {
+      font-size: 1.4rem;
+    }
+  }
+</style>
+</head>
+<body>
+
+<div class="form-container">
+  <div class="form-header">
+    <h2>Aid Express Customer Form</h2>
+  </div>
+
+  <form id="customerForm">
+    <p class="success-message" id="successMsg">✅ Thank you! Your item has been submitted successfully.</p>
+
+    <!-- Sender Info -->
+    <fieldset>
+      <legend>Sender Information</legend>
+      <label for="sender-name">Full Name</label>
+      <input type="text" id="sender-name" name="sender-name" placeholder="Enter sender's full name" required>
+
+      <label for="sender-email">Email Address</label>
+      <input type="email" id="sender-email" name="sender-email" placeholder="Enter sender's email" required>
+
+      <label for="sender-phone">Phone Number</label>
+      <input type="tel" id="sender-phone" name="sender-phone" placeholder="Enter sender's phone number" required>
+    </fieldset>
+
+    <!-- Receiver Info -->
+    <fieldset>
+      <legend>Receiver Information</legend>
+      <label for="receiver-name">Full Name</label>
+      <input type="text" id="receiver-name" name="receiver-name" placeholder="Enter receiver's full name" required>
+
+      <label for="receiver-email">Email Address</label>
+      <input type="email" id="receiver-email" name="receiver-email" placeholder="Enter receiver's email" required>
+
+      <label for="receiver-phone">Phone Number</label>
+      <input type="tel" id="receiver-phone" name="receiver-phone" placeholder="Enter receiver's phone number" required>
+    </fieldset>
+
+    <!-- Item Details -->
+    <fieldset>
+      <legend>Item Details</legend>
+      <label for="item-details">Type of Item</label>
+      <textarea id="item-details" name="item-details" placeholder="Describe the item..." required></textarea>
+    </fieldset>
+
+    <button class="submit-btn" type="submit">Submit Item</button>
+  </form>
+</div>
+
+<script>
+  // Handle form submission
+  document.getElementById("customerForm").addEventListener("submit", function(e) {
+    e.preventDefault();
+
+    const msg = document.getElementById("successMsg");
+    msg.style.display = "block";
+
+    this.reset();
+
+    setTimeout(() => {
+      msg.style.display = "none";
+    }, 5000);
+  });
+</script>
+
+</body>
+</html>
